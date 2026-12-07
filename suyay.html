@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google - suyay derecho</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #202427;
+    color: #e8eaed;
+    font-family: Arial, sans-serif;
+}
+
+.pantalla {
+    width: 100%;
+    max-width: 720px;
+    min-height: 100vh;
+    margin: auto;
+    padding-bottom: 125px;
+    overflow: hidden;
+}
+
+/* CABECERA */
+
+.cabecera {
+    height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 36px 5px;
+}
+
+.menu {
+    font-size: 34px;
+    line-height: 1;
+    color: #e8eaed;
+}
+
+.logo {
+    font-size: 49px;
+    font-weight: 400;
+    letter-spacing: -3px;
+    color: white;
+}
+
+.perfil {
+    width: 59px;
+    height: 59px;
+    background: #a855f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    color: white;
+}
+
+/* BUSCADOR */
+
+.buscador {
+    height: 88px;
+    margin: 18px 28px 25px;
+    padding: 0 30px;
+    border-radius: 50px;
+    background: #30363a;
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.busqueda-texto {
+    flex: 1;
+    min-width: 0;
+    font-size: 27px;
+    color: #d7dadd;
+}
+
+.icono-buscador,
+.icono-camara {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: #e8eaed;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* CATEGORÍAS */
+
+.categorias {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 12px 28px 27px;
+    border-bottom: 2px solid #3b4145;
+    font-size: 24px;
+    color: #bdc1c6;
+}
+
+.categorias .activo {
+    color: white;
+    border-bottom: 4px solid white;
+    padding-bottom: 9px;
+}
+
+/* RESULTADOS */
+
+.resultado {
+    padding: 33px 28px 0;
+}
+
+.encabezado-resultado {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icono-universidad,
+.icono-upea {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: white;
+    color: #202427;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.datos-sitio {
+    flex: 1;
+    min-width: 0;
+}
+
+.nombre-sitio {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.direccion {
+    font-size: 20px;
+    color: #aeb4b9;
+    overflow-wrap: anywhere;
+}
+
+.puntos {
+    font-size: 27px;
+    color: #aeb4b9;
+}
+
+.titulo-resultado {
+    display: inline-block;
+    margin-top: 30px;
+    margin-bottom: 18px;
+    color: #a8c7fa;
+    font-size: 38px;
+    text-decoration: none;
+}
+
+.descripcion {
+    color: #aeb4b9;
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+.enlace-adicional {
+    margin-top: 22px;
+    border-top: 2px solid #41474b;
+    padding: 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 27px;
+}
+
+.flecha {
+    font-size: 38px;
+}
+
+.separador {
+    height: 18px;
+    background: #191e21;
+}
+
+/* SEGUNDO RESULTADO */
+
+.resultado-segundo {
+    padding-top: 44px;
+}
+
+.icono-upea {
+    background: #f2f4f5;
+    font-size: 25px;
+}
+
+.titulo-segundo {
+    display: block;
+    margin-top: 28px;
+    margin-bottom: 18px;
+    color: #a8c7fa;
+    font-size: 39px;
+}
+
+.descripcion-segundo {
+    color: #aeb4b9;
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+/* TAMBIÉN SE BUSCÓ */
+
+.tambien {
+    margin-top: 48px;
+    padding: 35px 28px 0;
+    border-top: 18px solid #191e21;
+}
+
+.tambien h2 {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.sugerencia {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #41474b;
+    font-size: 24px;
+    gap: 10px;
+}
+
+.lupa-circulo {
+    width: 63px;
+    height: 63px;
+    background: #292f33;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    flex-shrink: 0;
+}
+
+/* NAVEGACIÓN INFERIOR DE GOOGLE */
+
+.navegacion {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 720px;
+    height: 105px;
+    background: #252a2e;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #30363a;
+}
+
+.opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #aeb4b9;
+    font-size: 19px;
+}
+
+.icono-nav {
+    font-size: 34px;
+}
+
+.opcion.activa {
+    color: #d7e3ff;
+}
+
+.opcion.activa .icono-nav {
+    background: #343c52;
+    border-radius: 28px;
+    padding: 4px 23px;
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 500px) {
+    .cabecera {
+        height: 130px;
+        padding: 20px 25px 0;
+    }
+
+    .logo {
+        font-size: 39px;
+    }
+
+    .perfil {
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+    }
+
+    .buscador {
+        height: 70px;
+        margin: 15px 18px 20px;
+        padding: 0 20px;
+        gap: 15px;
+    }
+
+    .busqueda-texto {
+        font-size: 20px;
+    }
+
+    .categorias {
+        gap: 30px;
+        font-size: 19px;
+        padding-left: 22px;
+    }
+
+    .resultado {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .nombre-sitio {
+        font-size: 18px;
+    }
+
+    .direccion {
+        font-size: 15px;
+    }
+
+    .titulo-resultado,
+    .titulo-segundo {
+        font-size: 29px;
+    }
+
+    .descripcion,
+    .descripcion-segundo {
+        font-size: 18px;
+    }
+
+    .enlace-adicional {
+        font-size: 21px;
+    }
+
+    .tambien {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .tambien h2 {
+        font-size: 24px;
+    }
+
+    .sugerencia {
+        font-size: 18px;
+    }
+
+    .opcion {
+        font-size: 14px;
+    }
+
+    .icono-nav {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="pantalla">
+
+    <!-- CABECERA -->
+
+    <header class="cabecera">
+        <div class="menu">☰<span style="font-size:19px;">✦</span></div>
+        <div class="logo">Google</div>
+        <div class="perfil">M</div>
+    </header>
+
+    <!-- BUSCADOR -->
+
+    <section class="buscador">
+
+        <svg class="icono-buscador" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="M16 16 L21 21"/>
+        </svg>
+
+        <span class="busqueda-texto">suyay derecho</span>
+
+        <svg class="icono-camara" viewBox="0 0 24 24">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3"/>
+            <path d="M16 4h3a1 1 0 0 1 1 1v3"/>
+            <path d="M20 16v3a1 1 0 0 1-1 1h-3"/>
+            <path d="M8 20H5a1 1 0 0 1-1-1v-3"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+
+    </section>
+
+    <!-- CATEGORÍAS -->
+
+    <nav class="categorias">
+        <span>Modo IA</span>
+        <span class="activo">All</span>
+        <span>Images</span>
+        <span>Videos</span>
+        <span>News</span>
+        <span>Videos co...</span>
+    </nav>
+
+    <!-- PRIMER RESULTADO -->
+
+    <section class="resultado">
+
+        <div class="encabezado-resultado">
+            <div class="icono-universidad">🎓</div>
+
+            <div class="datos-sitio">
+                <div class="nombre-sitio">Universidad Pública de El Alto</div>
+                <div class="direccion">https://inscripcionderecho.upea.bo</div>
+            </div>
+
+            <div class="puntos">⋮</div>
+        </div>
+
+        <a href="tercera.html" class="titulo-resultado">
+            Derecho UPEA suyay
+        </a>
+
+        <p class="descripcion">
+            Sistema desarrollado por la UTIC - UPEA para el uso de las carreras en apoyo a las gestión académica. -. Referente al sistema. Sistema denominado "SUYAY", ...
+        </p>
+
+        <div class="enlace-adicional">
+            <span>Universidad Pública de El Alto</span>
+            <span class="flecha">›</span>
+        </div>
+
+    </section>
+
+    <div class="separador"></div>
+
+    <!-- SEGUNDO RESULTADO -->
+
+    <section class="resultado resultado-segundo">
+
+        <div class="encabezado-resultado">
+            <div class="icono-upea">🌐</div>
+
+            <div class="datos-sitio">
+                <div class="nombre-sitio">UPEA</div>
+                <div class="direccion">https://matriculacion.upea.bo</div>
+            </div>
+
+            <div class="puntos">⋮</div>
+        </div>
+
+        <div class="titulo-segundo">M@e</div>
+
+        <p class="descripcion-segundo">
+            - 1) Formulario 01 de Datos personales de matriculación [ingresar al enlace WEB de internet (matriculacion.upea.bo)]. - 2) Certificado de Habilitación d...
+        </p>
+
+    </section>
+
+    <!-- TAMBIÉN SE BUSCÓ -->
+
+    <section class="tambien">
+
+        <h2>También se buscó</h2>
+
+        <div class="sugerencia">
+            <span>SUYAY Derecho <strong>como ingresar</strong></span>
+            <span class="lupa-circulo">⌕</span>
+        </div>
+
+        <div class="sugerencia">
+            <span>SUYAY derecho <strong>notas</strong></span>
+            <span class="lupa-circulo">⌕</span>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- NAVEGACIÓN INFERIOR DE GOOGLE -->
+
+<nav class="navegacion">
+
+    <div class="opcion">
+        <span class="icono-nav">⌂</span>
+        <span>Principal</span>
+    </div>
+
+    <div class="opcion activa">
+        <span class="icono-nav">⌕</span>
+        <span>Buscar</span>
+    </div>
+
+    <div class="opcion">
+        <span class="icono-nav">♧</span>
+        <span>Notificaciones</span>
+    </div>
+
+    <div class="opcion">
+        <span class="icono-nav">◷</span>
+        <span>Actividad</span>
+    </div>
+
+</nav>
+
+</body>
+</html>

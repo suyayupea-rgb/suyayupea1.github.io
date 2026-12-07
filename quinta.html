@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero - SUYAY UPEA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EEEEEE;
+    color: #62666B;
+    overflow-x: hidden;
+}
+
+.cabecera {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+.cabecera h2 {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.boton-menu {
+    border: none;
+    background: transparent;
+    font-size: 34px;
+    color: #303744;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.contenido {
+    max-width: 650px;
+    margin: auto;
+    padding: 10px 20px 60px;
+}
+
+.barra-derecho {
+    background: #E91E63;
+    color: white;
+    text-align: center;
+    padding: 17px;
+    border-radius: 40px;
+    font-size: 25px;
+    box-shadow: 7px 9px 12px rgba(0,0,0,.35);
+    margin: 5px 0 55px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 9px;
+    margin: 0 auto 65px;
+    min-height: 240px;
+    padding: 100px 22px 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: 8px 10px 12px rgba(0,0,0,.35);
+}
+
+.imagen-circular {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: white;
+    object-fit: contain;
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 7px 13px rgba(0,0,0,.22);
+    padding: 5px;
+
+    /* MOVIMIENTO SUAVE DE LOS CÍRCULOS */
+    animation: movimientoSuave 3s ease-in-out infinite;
+}
+
+@keyframes movimientoSuave {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+.tarjeta h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin: 5px 0 15px;
+    color: #62666B;
+}
+
+.tarjeta p {
+    font-size: 17px;
+    color: #858585;
+}
+
+.tarjeta-bienvenida {
+    min-height: 275px;
+}
+
+.tarjeta-bienvenida h2 {
+    margin-top: 8px;
+}
+
+.tarjeta-documentos {
+    text-align: left;
+    padding-top: 110px;
+}
+
+.tarjeta-documentos h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.documento {
+    margin: 22px 5px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.boton-documento {
+    display: block;
+    background: #9C27B0;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 7px;
+    padding: 13px;
+    margin: 15px auto 30px;
+    max-width: 230px;
+    box-shadow: 0 5px 12px #c99bd1;
+}
+
+/* BOTÓN DE CONFIGURACIÓN */
+
+.configuracion {
+    position: fixed;
+    right: 0;
+    top: 150px;
+    background: rgba(100,100,100,.5);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 14px 12px;
+    border-radius: 9px 0 0 9px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* FONDO OSCURO DEL MENÚ */
+
+.fondo-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.48);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.fondo-menu.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* MENÚ LATERAL */
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: 330px;
+    max-width: 88%;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 11;
+    color: white;
+    background:
+        linear-gradient(rgba(20,29,43,.91), rgba(20,29,43,.96)),
+        url("imagenes/edificio.png.jpeg") center/cover;
+    transition: right .35s ease;
+    padding: 18px;
+}
+
+.menu-lateral.activo {
+    right: 0;
+}
+
+.cerrar-menu {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.encabezado-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 0 18px;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+}
+
+.perfil img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    object-fit: contain;
+}
+
+.perfil span {
+    font-size: 12px;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.boton-principal {
+    width: 100%;
+    border: none;
+    background: #F44336;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: left;
+    font-size: 18px;
+    margin: 20px 0 12px;
+    cursor: pointer;
+}
+
+.opcion-estudiante {
+    width: 100%;
+    background: rgba(255,255,255,.10);
+    color: #D9D9D9;
+    border: none;
+    padding: 16px 12px;
+    text-align: left;
+    font-size: 17px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.flecha {
+    transition: transform .2s;
+}
+
+.flecha.abierta {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: none;
+    padding: 8px 0 8px 15px;
+}
+
+.submenu.abierto {
+    display: block;
+}
+
+.opcion-submenu {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 8px;
+    color: #D9D9D9;
+    text-decoration: none;
+    font-size: 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.letra-circular {
+    background: #F39800;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* REPRODUCTOR */
+
+.reproductor {
+    margin-top: 35px;
+    background: #080F1B;
+    border: 2px solid #315B91;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.reproductor-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 16px 8px;
+    gap: 8px;
+}
+
+.play {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 7px;
+    background: #7098C3;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.radio-logo {
+    width: 95px;
+    height: 55px;
+    object-fit: contain;
+    background: black;
+}
+
+.control-sonido,
+.control-extra {
+    color: white;
+    font-size: 23px;
+}
+
+.reproductor-inferior {
+    background: white;
+    color: #777;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.numero-radio {
+    width: 35px;
+    padding: 4px;
+    border: 1px solid #aaa;
+    text-align: center;
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 480px) {
+    .cabecera {
+        padding: 0 18px;
+    }
+
+    .contenido {
+        padding: 10px 17px 50px;
+    }
+
+    .barra-derecho {
+        font-size: 22px;
+    }
+
+    .tarjeta h2 {
+        font-size: 20px;
+    }
+
+    .imagen-circular {
+        width: 140px;
+        height: 140px;
+    }
+
+    .menu-lateral {
+        width: 310px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="cabecera">
+    <h2>Tablero</h2>
+    <button class="boton-menu" onclick="abrirMenu()" aria-label="Abrir menú">☰</button>
+</header>
+
+<main class="contenido">
+
+    <div class="barra-derecho">DERECHO</div>
+
+    <section class="tarjeta tarjeta-bienvenida">
+        <img class="imagen-circular"
+             src="imagenes/planificacion.png.jpeg"
+             alt="Planificación"
+             onerror="this.style.opacity='.15'">
+
+        <h2>Bienvenido al sistema</h2>
+        <p>MARIA BELEN MAMANI CHAMBI</p>
+    </section>
+
+    <section class="tarjeta">
+        <img class="imagen-circular"
+             src="imagenes/justicia.png.jpeg"
+             alt="Imagen de la Justicia"
+             onerror="this.style.opacity='.15'">
+
+        <h2>DERECHO</h2>
+        <p>GESTION :: 2026</p>
+    </section>
+
+    <section class="tarjeta">
+        <img class="imagen-circular"
+             src="imagenes/1upea.png.jpeg"
+             alt="Escudo UPEA">
+
+        <h2>UNIVERSIDAD PUBLICA DE EL ALTO</h2>
+    </section>
+
+    <section class="tarjeta tarjeta-documentos">
+        <img class="imagen-circular"
+             src="imagenes/normativa.png.jpeg"
+             alt="Normativa institucional"
+             onerror="this.style.opacity='.15'">
+
+        <h2>NORMATIVA INSTITUCIONAL</h2>
+
+        <div class="documento">
+            • Estatuto Orgánico de la UPEA
+        </div>
+
+        <a href="#" class="boton-documento"
+           onclick="alert('Documento de demostración'); return false;">
+            VER DOCUMENTO
+        </a>
+
+        <div class="documento">
+            • Plan Estratégico Institucional de la UPEA
+        </div>
+
+        <a href="#" class="boton-documento"
+           onclick="alert('Documento de demostración'); return false;">
+            VER DOCUMENTO
+        </a>
+    </section>
+
+</main>
+
+<button class="configuracion" aria-label="Configuración">⚙</button>
+
+<!-- FONDO OSCURO -->
+<div class="fondo-menu" id="fondoMenu" onclick="cerrarMenu()"></div>
+
+<!-- MENÚ LATERAL -->
+<aside class="menu-lateral" id="menuLateral">
+
+    <button class="cerrar-menu" onclick="cerrarMenu()">×</button>
+
+    <div class="encabezado-menu">
+        <span>UTIC</span>
+        <span>INSCRIPCIONES UPEA</span>
+    </div>
+
+    <div class="perfil">
+        <img src="imagenes/1upea.png.jpeg" alt="UPEA">
+        <span>MARIA BELEN<br>MAMANI CHAMBI</span>
+        <span>⌄</span>
+    </div>
+
+    <button class="boton-principal">
+        ⌂ &nbsp; Menu
+    </button>
+
+    <button class="opcion-estudiante" onclick="desplegarEstudiante()">
+        <span>♟ &nbsp; Estudiante</span>
+        <span class="flecha" id="flechaEstudiante">⌄</span>
+    </button>
+
+    <div class="submenu" id="submenuEstudiante">
+
+        <a href="#" class="opcion-submenu"
+           onclick="alert('La sección Inscripciones se preparará después'); return false;">
+            <span class="letra-circular">I</span>
+            <span>Inscripciones</span>
+        </a>
+
+        <a href="sexta.html" class="opcion-submenu">
+            <span class="letra-circular">C</span>
+            <span>Certificaciones</span>
+        </a>
+
+    </div>
+
+    <!-- REPRODUCTOR -->
+    <div class="reproductor">
+
+        <div class="reproductor-superior">
+
+            <button class="play" onclick="reproducirRadio()">▶</button>
+
+            <img class="radio-logo"
+                 src="imagenes/radio-disney.png.jpeg"
+                 alt="Radio Disney"
+                 onerror="this.style.opacity='.15'">
+
+            <span class="control-sonido">🔊</span>
+            <span class="control-extra">⬡</span>
+
+        </div>
+
+        <div class="reproductor-inferior">
+            <span>🎧</span>
+            <span>1:</span>
+            <span>🇨🇱</span>
+            <input class="numero-radio" type="text" value="1" readonly>
+        </div>
+
+    </div>
+
+</aside>
+
+<script>
+function abrirMenu() {
+    document.getElementById("menuLateral").classList.add("activo");
+    document.getElementById("fondoMenu").classList.add("activo");
+}
+
+function cerrarMenu() {
+    document.getElementById("menuLateral").classList.remove("activo");
+    document.getElementById("fondoMenu").classList.remove("activo");
+}
+
+function desplegarEstudiante() {
+    const submenu = document.getElementById("submenuEstudiante");
+    const flecha = document.getElementById("flechaEstudiante");
+
+    submenu.classList.toggle("abierto");
+    flecha.classList.toggle("abierta");
+}
+
+function reproducirRadio() {
+    alert("El reproductor es visual por ahora. Más adelante podemos agregar el audio.");
+}
+</script>
+
+</body>
+</html>

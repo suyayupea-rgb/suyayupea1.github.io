@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificaciones - SUYAY UPEA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EEEEEE;
+    color: #62666B;
+    min-height: 100vh;
+}
+
+.cabecera {
+    height: 65px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cabecera h2 {
+    font-size: 22px;
+    font-weight: 400;
+    color: #626262;
+}
+
+.menu {
+    width: 28px;
+}
+
+.menu span {
+    display: block;
+    height: 3px;
+    background: #555;
+    margin: 5px 0;
+    border-radius: 3px;
+}
+
+.contenido {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 12px 18px 30px;
+}
+
+.tarjeta {
+    background: #FFFFFF;
+    border-radius: 15px;
+    margin-bottom: 38px;
+    padding: 0 15px 18px;
+    box-shadow: 0 5px 13px rgba(0,0,0,0.12);
+    position: relative;
+}
+
+.bloque-color {
+    min-height: 190px;
+    margin: 0 -5px;
+    padding: 24px 20px;
+    border-radius: 12px;
+    box-shadow: 0 7px 13px rgba(0,0,0,0.20);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+.bloque-color span {
+    color: white;
+    font-size: 35px;
+    font-weight: 300;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+}
+
+/* LOS TRES COLORES */
+
+.verde {
+    background: #55A85B;
+}
+
+.rosa {
+    background: #E91E63;
+}
+
+.celeste {
+    background: #17B4C4;
+}
+
+.informacion {
+    position: relative;
+    padding: 23px 5px 0;
+    min-height: 125px;
+}
+
+.titulo-documento {
+    color: #4D535A;
+    font-size: 21px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    min-height: 25px;
+}
+
+.descripcion {
+    color: #A0A0A0;
+    font-size: 15px;
+    line-height: 1.5;
+    padding-right: 5px;
+}
+
+/* MP GRANDE DE COLOR */
+
+.mp-grande {
+    width: 43px;
+    height: 43px;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 2;
+    box-shadow: 0 3px 7px rgba(0,0,0,0.15);
+
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+
+    animation: movimientoMPGrande 3s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes movimientoMPGrande {
+    0% {
+        transform: perspective(180px)
+                   translateX(-70px)
+                   rotateY(-35deg);
+    }
+
+    50% {
+        transform: perspective(180px)
+                   translateX(0)
+                   rotateY(0deg);
+    }
+
+    100% {
+        transform: perspective(180px)
+                   translateX(70px)
+                   rotateY(35deg);
+    }
+}
+
+.mp-verde {
+    background: #55A85B;
+}
+
+.mp-rosa {
+    background: #E91E63;
+}
+
+.mp-celeste {
+    background: #17B4C4;
+}
+
+.flecha {
+    color: #4CAF50;
+    font-size: 19px;
+    margin-right: 5px;
+}
+
+.separador {
+    height: 1px;
+    background: #E5E5E5;
+    margin: 17px 5px 12px;
+}
+
+.metadatos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 5px;
+}
+
+/* MP PEQUEÑO GRIS: GIRA EN SU MISMO LUGAR */
+
+.mp-pequeno {
+    width: 23px;
+    height: 23px;
+    background: #999999;
+    border-radius: 4px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    flex-shrink: 0;
+
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+
+    animation: giroMPGris 2s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes giroMPGris {
+    0% {
+        transform: perspective(120px) rotateY(-65deg);
+    }
+
+    25% {
+        transform: perspective(120px) rotateY(0deg);
+    }
+
+    50% {
+        transform: perspective(120px) rotateY(65deg);
+    }
+
+    75% {
+        transform: perspective(120px) rotateY(0deg);
+    }
+
+    100% {
+        transform: perspective(120px) rotateY(-65deg);
+    }
+}
+
+.ultima {
+    color: #A0A0A0;
+    font-size: 12px;
+    text-align: right;
+    line-height: 1.4;
+}
+
+.fecha {
+    color: #55A85B;
+    font-size: 11px;
+    text-align: right;
+    line-height: 1.5;
+}
+
+.configuracion {
+    position: fixed;
+    right: 0;
+    top: 46%;
+    width: 54px;
+    height: 58px;
+    background: rgba(120,120,120,0.58);
+    border-radius: 13px 0 0 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.configuracion span {
+    color: white;
+    font-size: 31px;
+}
+
+.tarjeta-funcional {
+    cursor: pointer;
+}
+
+.tarjeta-funcional:active {
+    transform: scale(0.99);
+}
+
+.pie {
+    background: #E6E6E6;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: #444D5B;
+    font-size: 19px;
+    padding: 20px;
+}
+
+@media (max-width: 480px) {
+    .contenido {
+        padding: 10px 15px 25px;
+    }
+
+    .bloque-color {
+        min-height: 180px;
+    }
+
+    .bloque-color span {
+        font-size: 32px;
+    }
+
+    .tarjeta {
+        margin-bottom: 34px;
+    }
+
+    .configuracion {
+        width: 47px;
+        height: 53px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="cabecera">
+    <h2>Tablero</h2>
+    <div class="menu" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<main class="contenido">
+
+    <!-- 1. ESTUDIANTE REGULAR: VERDE -->
+    <section class="tarjeta">
+        <div class="bloque-color verde">
+            <span>Certificado</span>
+            <span>Estudiante</span>
+            <span>Regular</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-verde">mp</div>
+            <h3 class="titulo-documento">Certificado</h3>
+            <p class="descripcion">Estudiante regular de la carrera.</p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+    <!-- 2. DEUDAS PENDIENTES: ROSA -->
+    <section class="tarjeta">
+        <div class="bloque-color rosa">
+            <span>Cert. Deudas</span>
+            <span>Pendientes</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-rosa">mp</div>
+            <h3 class="titulo-documento">Certificado</h3>
+            <p class="descripcion">
+                <span class="flecha">↑</span>No tener deudas pendientes.
+            </p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+    <!-- 3. ANTIAUTONOMISTA: CELESTE -->
+    <section class="tarjeta">
+        <div class="bloque-color celeste">
+            <span>Certificado</span>
+            <span>Antiautonomis</span>
+            <span>ta</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-celeste">mp</div>
+            <h3 class="titulo-documento">Certificado</h3>
+            <p class="descripcion">
+                Anti-Autonomista Centro de estudiantes
+            </p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+    <!-- 4. REPORTE HISTORIAL: ROSA -->
+    <section class="tarjeta">
+        <div class="bloque-color rosa">
+            <span>Reporte</span>
+            <span>Historial</span>
+            <span>Academico</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-rosa">mp</div>
+            <h3 class="titulo-documento">Informe</h3>
+            <p class="descripcion">
+                documento individual universitario
+            </p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+    <!-- 5. INFORME REGISTRO: VERDE. UNICA FUNCIONAL -->
+    <section class="tarjeta tarjeta-funcional"
+             onclick="descargarInforme()"
+             title="Abrir y descargar Informe Registro Académico">
+
+        <div class="bloque-color verde">
+            <span>Informe</span>
+            <span>Registro</span>
+            <span>Académico</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-verde">mp</div>
+            <h3 class="titulo-documento">Informe</h3>
+            <p class="descripcion">
+                documento individual universitario
+            </p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+    <!-- 6. KARDEX ESTUDIANTIL: ROSA -->
+    <section class="tarjeta">
+        <div class="bloque-color rosa">
+            <span>Certificado</span>
+            <span>Kardex</span>
+            <span>Estudiantil</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-rosa">mp</div>
+            <h3 class="titulo-documento">Certificado</h3>
+            <p class="descripcion">
+                <span class="flecha">↑</span>Ordenamiento de Expediente Personal.
+            </p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+    <!-- 7. BECAS DISBED: VERDE -->
+    <section class="tarjeta">
+        <div class="bloque-color verde">
+            <span>Certificado</span>
+            <span>Becas DISBED</span>
+        </div>
+
+        <div class="informacion">
+            <div class="mp-grande mp-verde">mp</div>
+            <h3 class="titulo-documento">Certificado</h3>
+            <p class="descripcion">
+                Formulario integrado de kardex academico 01- DISBED.
+            </p>
+        </div>
+
+        <div class="separador"></div>
+        <div class="metadatos">
+            <div class="mp-pequeno">mp</div>
+            <div class="ultima">Última<br>emisión</div>
+            <div class="fecha">2025-01-23<br>19:02:00</div>
+        </div>
+    </section>
+
+</main>
+
+<div class="configuracion">
+    <span>⚙</span>
+</div>
+
+<footer class="pie">
+    <span>UPEA</span>
+    <span>UTIC</span>
+    <span>2026</span>
+</footer>
+
+<script>
+function descargarInforme() {
+
+    const archivo = new URL(
+        "documentos/informe-suyay-upea.pdf",
+        window.location.href
+    );
+
+    window.open(archivo.href, "_blank");
+}
+</script>
+
+</body>
+</html>

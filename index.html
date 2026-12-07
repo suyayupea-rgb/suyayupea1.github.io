@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPEA - Plataforma Educativa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="pantalla">
+
+    <header class="cabecera">
+        <div class="iconos-izquierda">
+            <span>☰</span>
+            <span>☷</span>
+        </div>
+
+        <h1 class="logo-google">Google</h1>
+
+        <div class="perfil">M</div>
+    </header>
+
+    <section class="contenido">
+
+        <div class="buscador">
+            <span class="lupa">⌕</span>
+
+            <input
+                type="text"
+                id="busqueda"
+                placeholder="Buscar"
+                autocomplete="off"
+            >
+
+            <span>🎙</span>
+            <span>▣</span>
+        </div>
+
+        <div id="sugerencias" class="sugerencias"></div>
+
+        <div class="opciones">
+            <button type="button">✦ Modo IA</button>
+            <button type="button">〰</button>
+            <button type="button">▧</button>
+        </div>
+
+        <section class="publicidad">
+            <img
+                id="imagenPublicidad"
+                src="imagenes/publi.jpg"
+                alt="Publicidad principal"
+            >
+        </section>
+
+        <section class="publicidad publicidad-secundaria">
+            <img
+                id="imagenSecundaria"
+                src="imagenes/pova.png"
+                alt="Publicidad secundaria"
+            >
+        </section>
+
+        <p id="mensaje"></p>
+
+    </section>
+
+    <nav class="navegacion">
+        <div>⌂<small>Principal</small></div>
+        <div>⌕<small>Buscar</small></div>
+        <div>◉<small>Actividad</small></div>
+    </nav>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
